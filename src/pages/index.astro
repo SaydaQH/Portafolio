@@ -6,6 +6,34 @@ import Layout from '../layouts/Layout.astro';
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
+
 <Layout>
-	<Welcome />
+  <main>
+    <h1>Bienvenido a mi portafolio</h1>
+    <p>Desarrolladora de software</p>
+  </main>
 </Layout>
+
+<style>
+  main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 1.2rem;
+  }
+</style>
