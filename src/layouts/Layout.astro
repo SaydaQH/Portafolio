@@ -1,34 +1,62 @@
-
 ---
+import "../styles/global.css";
 import Header from "../components/header.astro";
-import Footer from "../components/footer.astro";
-
-interface Props {
-  title?: string;
-}
-
-const { title = "Mi Portafolio" } = Astro.props;
+import Footer from "../components/footer.astro";  
+const title = "Sayda Flor Quintanilla Huillca — Desarrolladora Full Stack Junior";
+const description = "Portafolio profesional de Sayda Flor Quintanilla Huillca, Desarrolladora Full Stack Junior egresada de Cibertec.";
 ---
-
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body class="min-h-screen flex flex-col bg-white text-slate-900">
-    <Header />
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    
+    <!-- Tailwind CSS mediante CDN -->
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
 
-    <main class="flex-1">
-      <slot />
-    </main>
+    <!-- Configuración de colores y tipografías -->
+    <script is:inline>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                white: "#FFFFFF",
+                surface: "#FAF8F9",
+                muted: "#4A3B40",
+                subtle: "#6E5A60",
+                ink: "#181114",
+                accent: "#B91C32",
+                accentHover: "#9F1239",
+                rose: "#D81B60",
+                roseDark: "#9D174D",
+                border: "#E5DCE0",
+              },
+            },
+            fontFamily: {
+              display: ["Plus Jakarta Sans", "Inter", "sans-serif"],
+              body: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
 
-    <Footer />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="bg-texture-dots text-brand-ink font-body antialiased">
+      <Header />
+
+      <main>
+        <slot />
+      </main>
+
+      <Footer />
+    </div>
   </body>
 </html>
-
-
