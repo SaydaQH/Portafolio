@@ -1,7 +1,7 @@
 ---
 ---
 
-<section id="inicio" class="hero-bg-animated bg-texture-grid border-b border-brand-border">
+<section id="inicio" class="bg-texture-grid border-b border-brand-border hero-bg-transition">
   <div
     class="max-w-6xl mx-auto px-5 sm:px-8 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center"
   >
@@ -10,7 +10,7 @@
         class="stagger-1 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-brand-rose text-brand-white w-fit text-xs font-semibold tracking-wide shadow-sm"
       >
         <span class="w-2 h-2 rounded-full bg-brand-white dot-pulse"></span>
-        Creando soluciones mediante tecnología  
+        Egresada de Cibertec · Disponible para primera oportunidad laboral
       </div>
 
       <div class="stagger-2 flex flex-col gap-3">
@@ -20,13 +20,15 @@
         >
           Sayda Flor Quintanilla Huillca
         </h1>
-        
+        <p class="text-lg sm:text-xl font-medium text-brand-ink/90 leading-relaxed max-w-2xl">
+          “Transformando ideas en soluciones digitales a través del código, la creatividad y el aprendizaje constante.”
+        </p>
       </div>
 
       <p class="stagger-3 text-base text-brand-muted leading-relaxed max-w-2xl">
-        Me dedico al desarrollo de aplicaciones web y móviles, utilizando tecnologías como
-        <strong class="text-brand-ink font-semibold"> Java, Spring Boot, APIs REST, bases de datos SQL y Android</strong>,
-        siempre buscando crear soluciones funcionales y eficientes.
+        Desarrolladora enfocada en aplicaciones web y móviles con
+        <strong class="text-brand-ink font-semibold">Java, Spring Boot, APIs REST, bases de datos SQL y Android</strong>,
+        comprometida con construir código limpio, funcional y orientado a resolver necesidades reales.
       </p>
 
       <div class="stagger-4 flex flex-wrap items-center gap-3.5 pt-1">
@@ -97,7 +99,7 @@
 </section>
 
 <style>
-  .hero-bg-animated {
+  .bg-texture-grid {
     background-color: #faf8f9;
     background-image:
       radial-gradient(circle at 88% 12%, rgba(185, 28, 50, 0.09) 0%, transparent 42%),
@@ -105,24 +107,29 @@
       linear-gradient(to right, rgba(24, 17, 20, 0.045) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(24, 17, 20, 0.045) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
-    background-position: 0% 0%, 0% 0%, 0 0, 0 0;
-    animation: heroBgDrift 16s ease-in-out infinite alternate;
-    transition: background-position 700ms ease, background-image 700ms ease;
   }
 
-  .hero-bg-animated:hover {
+  /* Transición/animación suave del fondo (mantiene el mismo diseño) */
+  .hero-bg-transition {
+    background-position: 0% 0%, 0% 0%, 0 0, 0 0;
+    transition:
+      background-position 900ms ease,
+      background-color 500ms ease,
+      filter 500ms ease;
+    animation: heroBgShift 14s ease-in-out infinite alternate;
+    will-change: background-position;
+  }
+
+  .hero-bg-transition:hover {
     background-position: 2% 1%, -2% 2%, 6px 4px, -4px 6px;
   }
 
-  @keyframes heroBgDrift {
+  @keyframes heroBgShift {
     0% {
       background-position: 0% 0%, 0% 0%, 0 0, 0 0;
     }
-    50% {
-      background-position: 3% 1%, -2% 3%, 10px 6px, -6px 10px;
-    }
     100% {
-      background-position: -2% 2%, 3% -1%, -8px 12px, 12px -8px;
+      background-position: 3% 2%, -2% 3%, 10px 8px, -8px 10px;
     }
   }
 
@@ -174,9 +181,11 @@
   .stagger-photo {
     animation: fadeRiseIn 680ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
   }
+
   .float-badge {
     animation: floatGentle 4.5s ease-in-out infinite;
   }
+
   .dot-pulse {
     animation: pulseDot 2.2s ease-in-out infinite;
   }
@@ -189,16 +198,18 @@
       border-color 220ms ease,
       box-shadow 220ms ease;
   }
+
   .btn-lift:hover {
     transform: translateY(-2px);
     box-shadow: 0 10px 20px -8px rgba(185, 28, 50, 0.32);
   }
+
   .btn-lift:active {
     transform: translateY(0);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-bg-animated,
+    .hero-bg-transition,
     .stagger-1,
     .stagger-2,
     .stagger-3,
